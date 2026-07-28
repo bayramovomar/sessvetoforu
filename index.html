@@ -21,6 +21,7 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #f7f5f0; /* Yumşaq Bej Fon */
             color: #0f172a;
+            overflow-x: hidden;
         }
 
         /* Bento Box Stil Konsepsiyası */
@@ -31,23 +32,33 @@
             border-radius: 2rem;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+        @media (max-width: 640px) {
+            .bento-card {
+                border-radius: 1.5rem;
+            }
+        }
         .bento-card:hover {
             box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
         }
 
         .fixed-logo-wrapper {
             position: fixed;
-            top: 10px; /* Biraz yuxarı qaldırıldı */
-            left: 20px;
+            top: 10px;
+            left: 16px;
             z-index: 1000;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            background: rgba(247, 245, 240, 0.85);
+            padding: 4px 12px 4px 4px;
+            border-radius: 9999px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 222, 212, 0.6);
         }
 
         .fixed-logo {
-            width: 44px;
-            height: 44px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             border: 2px solid #e2ded4;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
@@ -100,109 +111,111 @@
     <!-- Sabit Loqo və Mətn -->
     <div class="fixed-logo-wrapper">
         <img src="logo.png" alt="ClaroSense Loqo" class="fixed-logo">
-        <span class="font-extrabold text-xl tracking-tight text-slate-900">ClaroSense</span>
+        <span class="font-extrabold text-base md:text-xl tracking-tight text-slate-900">ClaroSense</span>
     </div>
 
     <!-- Yuxarı Əsas Naviqasiya Barı -->
-    <header class="fixed top-0 right-0 left-0 z-50 px-4 md:px-8 py-3.5 bg-#f7f5f0/80 backdrop-blur-xl border-b border-stone-200/60 flex justify-end items-center gap-1 md:gap-3 text-xs md:text-sm font-semibold">
-        <a href="#haqqimizda" class="text-stone-700 hover:text-black px-3 py-1.5 rounded-xl transition-all">Haqqımızda</a>
-        <a href="#tetbiq" class="text-stone-700 hover:text-black px-3 py-1.5 rounded-xl transition-all">Tətbiq Sahələri</a>
-        <a href="#simulyator" class="text-stone-700 hover:text-black px-3 py-1.5 rounded-xl transition-all">Simulyator</a>
-        <a href="#statistika" class="text-stone-700 hover:text-black px-3 py-1.5 rounded-xl transition-all hidden sm:inline-block">Analiz</a>
-        <a href="#steam" class="text-stone-700 hover:text-black px-3 py-1.5 rounded-xl transition-all hidden md:inline-block">STEAM</a>
-        <a href="#komanda" class="text-stone-700 hover:text-black px-3 py-1.5 rounded-xl transition-all">Komanda</a>
-        <a href="#elaqe" class="bg-stone-900 hover:bg-black text-white px-4 py-2 rounded-full shadow-sm transition-all ml-1">Əlaqə</a>
+    <header class="fixed top-0 right-0 left-0 z-50 px-3 md:px-8 py-3 bg-#f7f5f0/80 backdrop-blur-xl border-b border-stone-200/60 flex justify-end items-center gap-1 md:gap-3 text-[11px] md:text-sm font-semibold overflow-x-auto">
+        <div class="flex items-center gap-1 md:gap-3 pl-32 md:pl-0">
+            <a href="#haqqimizda" class="text-stone-700 hover:text-black px-2.5 py-1.5 rounded-xl transition-all whitespace-nowrap">Haqqımızda</a>
+            <a href="#tetbiq" class="text-stone-700 hover:text-black px-2.5 py-1.5 rounded-xl transition-all whitespace-nowrap">Tətbiq Sahələri</a>
+            <a href="#simulyator" class="text-stone-700 hover:text-black px-2.5 py-1.5 rounded-xl transition-all whitespace-nowrap">Simulyator</a>
+            <a href="#statistika" class="text-stone-700 hover:text-black px-2.5 py-1.5 rounded-xl transition-all hidden sm:inline-block whitespace-nowrap">Analiz</a>
+            <a href="#steam" class="text-stone-700 hover:text-black px-3 py-1.5 rounded-xl transition-all hidden md:inline-block whitespace-nowrap">STEAM</a>
+            <a href="#komanda" class="text-stone-700 hover:text-black px-2.5 py-1.5 rounded-xl transition-all whitespace-nowrap">Komanda</a>
+            <a href="#elaqe" class="bg-stone-900 hover:bg-black text-white px-3.5 py-1.5 md:px-4 md:py-2 rounded-full shadow-sm transition-all ml-1 whitespace-nowrap">Əlaqə</a>
+        </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 pt-28 pb-20 space-y-16">
+    <main class="max-w-6xl mx-auto px-4 pt-24 md:pt-28 pb-16 md:pb-20 space-y-12 md:space-y-16">
         
         <!-- HERO GİRİŞ BÖLMƏSİ -->
-        <section class="min-h-[70vh] flex flex-col justify-center items-center text-center space-y-6 pt-4">
-            <div class="inline-flex items-center gap-2 bg-indigo-100/80 text-indigo-900 px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase border border-indigo-200/80 shadow-sm">
+        <section class="min-h-[70vh] flex flex-col justify-center items-center text-center space-y-5 md:space-y-6 pt-4">
+            <div class="inline-flex items-center gap-2 bg-indigo-100/80 text-indigo-900 px-3.5 py-1.5 md:px-4 md:py-2 rounded-full text-[10px] md:text-xs font-bold tracking-widest uppercase border border-indigo-200/80 shadow-sm">
                 <span>🤖</span> Süni İntellekt Dəstəkli Akustik Təhlükəsizlik
             </div>
 
-            <h1 class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-slate-900 leading-none">
+            <h1 class="text-4xl sm:text-7xl md:text-8xl font-black tracking-tight text-slate-900 leading-none">
                 ClaroSense
             </h1>
 
-            <p class="text-lg md:text-2xl text-stone-600 font-medium italic max-w-2xl">
+            <p class="text-base sm:text-xl md:text-2xl text-stone-600 font-medium italic max-w-2xl px-2">
                 "Məktəbin Ağıllı və Təhlükəsiz Qoruyucusu"
             </p>
 
-            <div class="flex flex-wrap justify-center gap-3 pt-2">
-                <a href="#simulyator" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-7 py-3.5 rounded-2xl shadow-lg shadow-indigo-500/20 transition-all hover:-translate-y-0.5">
+            <div class="flex flex-wrap justify-center gap-2.5 md:gap-3 pt-2">
+                <a href="#simulyator" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-3 md:px-7 md:py-3.5 rounded-2xl shadow-lg shadow-indigo-500/20 text-xs md:text-sm transition-all hover:-translate-y-0.5">
                     🎛️ Səs Simulyatoru
                 </a>
-                <a href="#haqqimizda" class="bg-white hover:bg-stone-50 text-slate-800 font-bold px-7 py-3.5 rounded-2xl border border-stone-200 shadow-sm transition-all">
+                <a href="#haqqimizda" class="bg-white hover:bg-stone-50 text-slate-800 font-bold px-5 py-3 md:px-7 md:py-3.5 rounded-2xl border border-stone-200 shadow-sm text-xs md:text-sm transition-all">
                     📌 ClaroSense Konsepsiyası
                 </a>
             </div>
 
             <!-- Bento Özet Kartları -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full pt-10 text-left">
-                <div class="bento-card p-5 border-l-4 border-indigo-500">
-                    <span class="text-xs font-bold text-stone-400 uppercase tracking-wider block">Cavab Müddəti</span>
-                    <span class="text-2xl font-black text-slate-900 mt-1 block">0.1 San</span>
-                    <span class="text-[11px] text-stone-500 mt-0.5 block">AI Ani Analizi</span>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 w-full pt-6 md:pt-10 text-left">
+                <div class="bento-card p-4 md:p-5 border-l-4 border-indigo-500">
+                    <span class="text-[10px] md:text-xs font-bold text-stone-400 uppercase tracking-wider block">Cavab Müddəti</span>
+                    <span class="text-xl md:text-2xl font-black text-slate-900 mt-0.5 md:mt-1 block">0.1 San</span>
+                    <span class="text-[10px] md:text-[11px] text-stone-500 mt-0.5 block">AI Ani Analizi</span>
                 </div>
-                <div class="bento-card p-5 border-l-4 border-rose-500">
-                    <span class="text-xs font-bold text-stone-400 uppercase tracking-wider block">SOS Bildiriş</span>
-                    <span class="text-2xl font-black text-slate-900 mt-1 block">SMS / App</span>
-                    <span class="text-[11px] text-stone-500 mt-0.5 block">Rəhbərliyə Ani Siqnal</span>
+                <div class="bento-card p-4 md:p-5 border-l-4 border-rose-500">
+                    <span class="text-[10px] md:text-xs font-bold text-stone-400 uppercase tracking-wider block">SOS Bildiriş</span>
+                    <span class="text-xl md:text-2xl font-black text-slate-900 mt-0.5 md:mt-1 block">SMS / App</span>
+                    <span class="text-[10px] md:text-[11px] text-stone-500 mt-0.5 block">Rəhbərliyə Ani Siqnal</span>
                 </div>
-                <div class="bento-card p-5 border-l-4 border-amber-500">
-                    <span class="text-xs font-bold text-stone-400 uppercase tracking-wider block">İdarəetmə</span>
-                    <span class="text-2xl font-black text-slate-900 mt-1 block">7/24 IoT</span>
-                    <span class="text-[11px] text-stone-500 mt-0.5 block">Mərkəzi Monitorinq</span>
+                <div class="bento-card p-4 md:p-5 border-l-4 border-amber-500">
+                    <span class="text-[10px] md:text-xs font-bold text-stone-400 uppercase tracking-wider block">İdarəetmə</span>
+                    <span class="text-xl md:text-2xl font-black text-slate-900 mt-0.5 md:mt-1 block">7/24 IoT</span>
+                    <span class="text-[10px] md:text-[11px] text-stone-500 mt-0.5 block">Mərkəzi Monitorinq</span>
                 </div>
-                <div class="bento-card p-5 border-l-4 border-emerald-500">
-                    <span class="text-xs font-bold text-stone-400 uppercase tracking-wider block">Mühit</span>
-                    <span class="text-2xl font-black text-slate-900 mt-1 block">100% Avtonom</span>
-                    <span class="text-[11px] text-stone-500 mt-0.5 block">Nizam-intizam Qorunması</span>
+                <div class="bento-card p-4 md:p-5 border-l-4 border-emerald-500">
+                    <span class="text-[10px] md:text-xs font-bold text-stone-400 uppercase tracking-wider block">Mühit</span>
+                    <span class="text-xl md:text-2xl font-black text-slate-900 mt-0.5 md:mt-1 block">100% Avtonom</span>
+                    <span class="text-[10px] md:text-[11px] text-stone-500 mt-0.5 block">Nizam-intizam Qorunması</span>
                 </div>
             </div>
         </section>
 
         <!-- HAQQIMIZDA / PROBLEM VƏ HƏLL -->
-        <section id="haqqimizda" class="scroll-mt-28 space-y-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <section id="haqqimizda" class="scroll-mt-24 md:scroll-mt-28 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">Layihənin Fəlsəfəsi</span>
-                    <h2 class="text-3xl md:text-5xl font-black text-slate-900 mt-2">Niyə ClaroSense?</h2>
+                    <h2 class="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 mt-2">Niyə ClaroSense?</h2>
                 </div>
-                <p class="text-stone-600 text-sm max-w-md">Məktəb şəraitində dərs prosesinin pozulmasının qarşısını alan və kritik səsləri tanıyan ekosistem.</p>
+                <p class="text-stone-600 text-xs md:text-sm max-w-md">Məktəb şəraitində dərs prosesinin pozulmasının qarşısını alan və kritik səsləri tanıyan ekosistem.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
                 <!-- Problem Kartı -->
-                <div class="bento-card md:col-span-6 p-8 border-t-8 border-rose-500 flex flex-col justify-between">
-                    <div class="space-y-4">
+                <div class="bento-card md:col-span-6 p-6 md:p-8 border-t-8 border-rose-500 flex flex-col justify-between">
+                    <div class="space-y-3 md:space-y-4">
                         <div class="flex justify-between items-center">
                             <span class="text-xs font-extrabold text-rose-600 uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full">Mövcud Problem</span>
                             <span class="text-2xl">⚠️</span>
                         </div>
-                        <p class="text-slate-800 text-lg md:text-xl font-bold leading-relaxed">
+                        <p class="text-slate-800 text-base sm:text-lg md:text-xl font-bold leading-relaxed">
                             "İdarəolunmaz səs-küy dərsi pozur, gündəlik həyatımızdakı yüksək səslər məsələn: silah səsləri, bomba səsləri və s. vaxtında eşidilmir."
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-stone-100 text-xs text-stone-500 font-medium">
+                    <div class="mt-5 pt-4 border-t border-stone-100 text-xs text-stone-500 font-medium">
                         Müəllimlərin fiziki müdaxilə ehtiyacını azaldaraq diqqəti təhsilə yönəldir.
                     </div>
                 </div>
 
                 <!-- Həll Kartı -->
-                <div class="bento-card md:col-span-6 p-8 border-t-8 border-emerald-500 flex flex-col justify-between">
-                    <div class="space-y-4">
+                <div class="bento-card md:col-span-6 p-6 md:p-8 border-t-8 border-emerald-500 flex flex-col justify-between">
+                    <div class="space-y-3 md:space-y-4">
                         <div class="flex justify-between items-center">
                             <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full">Ağıllı Həll Yolu</span>
                             <span class="text-2xl">💡</span>
                         </div>
-                        <p class="text-slate-800 text-lg md:text-xl font-bold leading-relaxed">
+                        <p class="text-slate-800 text-base sm:text-lg md:text-xl font-bold leading-relaxed">
                             "AI vasitəsilə səsləri tanıyan və təhlükə anında dərhal məktəb rəhbərliyinə sms/bildiriş göndərən ekosistem."
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-stone-100 text-xs text-stone-500 font-medium">
+                    <div class="mt-5 pt-4 border-t border-stone-100 text-xs text-stone-500 font-medium">
                         Təhlükəli səs aşkar edildikdə avtomatik lokal və mərkəzi xəbərdarlıq rejimi işə düşür.
                     </div>
                 </div>
@@ -210,39 +223,39 @@
         </section>
 
         <!-- HARDAN İSTİFADƏ ETMƏK OLAR VƏ TELEFONDA İNTERAKTİV XƏRİTƏ -->
-        <section id="tetbiq" class="scroll-mt-28 bento-card p-8 md:p-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <section id="tetbiq" class="scroll-mt-24 md:scroll-mt-28 bento-card p-6 md:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 items-center">
                 
                 <!-- Sol: Tətbiq oluna biləcək mühitlər -->
-                <div class="lg:col-span-6 space-y-6">
+                <div class="lg:col-span-6 space-y-5 md:space-y-6">
                     <div>
                         <span class="text-indigo-600 text-xs font-bold uppercase tracking-widest bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">İnteqrasiya Nöqtələri</span>
-                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 mt-2">Hardan İstifadə Etmək Olar?</h2>
-                        <p class="text-stone-600 text-sm mt-2">ClaroSense səs nəzarəti və təhlükəsizlik tələb olunan hər bir ictimai məkana uyğunlaşdırıla bilir.</p>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mt-2">Hardan İstifadə Etmək Olar?</h2>
+                        <p class="text-stone-600 text-xs md:text-sm mt-2">ClaroSense səs nəzarəti və təhlükəsizlik tələb olunan hər bir ictimai məkana uyğunlaşdırıla bilir.</p>
                     </div>
 
                     <div class="space-y-3">
-                        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/60 flex items-center gap-4 hover:bg-white transition-all">
-                            <span class="text-3xl bg-white p-2.5 rounded-xl shadow-sm">🏫</span>
+                        <div class="bg-stone-50 p-3.5 md:p-4 rounded-2xl border border-stone-200/60 flex items-center gap-3.5 hover:bg-white transition-all">
+                            <span class="text-2xl md:text-3xl bg-white p-2 md:p-2.5 rounded-xl shadow-sm">🏫</span>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Məktəb Sinifləri və Dəhlizləri</h4>
-                                <p class="text-xs text-stone-500 mt-0.5">Dərs küyünü azaldır, tənəffüsdə isə anidən yaranan aqressiv qışqırıq və təhlükə səslərini seçir.</p>
+                                <h4 class="font-bold text-slate-900 text-xs md:text-sm">Məktəb Sinifləri və Dəhlizləri</h4>
+                                <p class="text-[11px] md:text-xs text-stone-500 mt-0.5">Dərs küyünü azaldır, tənəffüsdə isə anidən yaranan aqressiv qışqırıq və təhlükə səslərini seçir.</p>
                             </div>
                         </div>
 
-                        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/60 flex items-center gap-4 hover:bg-white transition-all">
-                            <span class="text-3xl bg-white p-2.5 rounded-xl shadow-sm">📚</span>
+                        <div class="bg-stone-50 p-3.5 md:p-4 rounded-2xl border border-stone-200/60 flex items-center gap-3.5 hover:bg-white transition-all">
+                            <span class="text-2xl md:text-3xl bg-white p-2 md:p-2.5 rounded-xl shadow-sm">📚</span>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Universitet və Mərkəzi Kitabxanalar</h4>
-                                <p class="text-xs text-stone-500 mt-0.5">Oxu zallarında sakitlik mühitini vizual işıqlar ilə avtonom idarə edir.</p>
+                                <h4 class="font-bold text-slate-900 text-xs md:text-sm">Universitet və Mərkəzi Kitabxanalar</h4>
+                                <p class="text-[11px] md:text-xs text-stone-500 mt-0.5">Oxu zallarında sakitlik mühitini vizual işıqlar ilə avtonom idarə edir.</p>
                             </div>
                         </div>
 
-                        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/60 flex items-center gap-4 hover:bg-white transition-all">
-                            <span class="text-3xl bg-white p-2.5 rounded-xl shadow-sm">🏢</span>
+                        <div class="bg-stone-50 p-3.5 md:p-4 rounded-2xl border border-stone-200/60 flex items-center gap-3.5 hover:bg-white transition-all">
+                            <span class="text-2xl md:text-3xl bg-white p-2 md:p-2.5 rounded-xl shadow-sm">🏢</span>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">İmtahan Mərkəzləri və İnzibati Binalar</h4>
-                                <p class="text-xs text-stone-500 mt-0.5">Test zamanı küy həddini ölçərək analitik məlumat bazasına ötürür.</p>
+                                <h4 class="font-bold text-slate-900 text-xs md:text-sm">İmtahan Mərkəzləri və İnzibati Binalar</h4>
+                                <p class="text-[11px] md:text-xs text-stone-500 mt-0.5">Test zamanı küy həddini ölçərək analitik məlumat bazasına ötürür.</p>
                             </div>
                         </div>
                     </div>
@@ -250,56 +263,56 @@
 
                 <!-- Sağ: Telefon Ekranında Xəritə Mockup -->
                 <div class="lg:col-span-6 flex justify-center">
-                    <div class="w-full max-w-sm bg-slate-950 p-5 rounded-[3rem] shadow-2xl relative text-white border-4 border-slate-800">
+                    <div class="w-full max-w-xs sm:max-w-sm bg-slate-950 p-4 sm:p-5 rounded-[2.5rem] sm:rounded-[3rem] shadow-2xl relative text-white border-4 border-slate-800">
                         <!-- Dynamic Island -->
-                        <div class="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-4 bg-black rounded-full z-20"></div>
+                        <div class="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 w-24 sm:w-28 h-3.5 sm:h-4 bg-black rounded-full z-20"></div>
 
-                        <div class="mt-4 mb-3 flex justify-between items-center text-[10px] text-slate-400 px-3">
+                        <div class="mt-3 sm:mt-4 mb-2.5 sm:mb-3 flex justify-between items-center text-[10px] text-slate-400 px-2 sm:px-3">
                             <span class="font-bold">09:41</span>
                             <span>📶 5G 🔋 99%</span>
                         </div>
 
                         <!-- Telefon Ekran Kontenti -->
-                        <div class="bg-slate-900 rounded-[2rem] p-4 h-[350px] relative border border-slate-800 flex flex-col justify-between overflow-hidden">
+                        <div class="bg-slate-900 rounded-[1.75rem] sm:rounded-[2rem] p-3.5 sm:p-4 h-[320px] sm:h-[350px] relative border border-slate-800 flex flex-col justify-between overflow-hidden">
                             <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#6366f1_1.5px,transparent_1.5px)] [background-size:14px_14px]"></div>
 
-                            <div class="relative z-10 flex justify-between items-center bg-slate-800/90 backdrop-blur-md p-2.5 rounded-xl border border-slate-700">
-                                <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                            <div class="relative z-10 flex justify-between items-center bg-slate-800/90 backdrop-blur-md p-2 sm:p-2.5 rounded-xl border border-slate-700">
+                                <span class="text-[11px] sm:text-xs font-bold text-slate-200 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ClaroSense Live
                                 </span>
-                                <span class="text-[9px] bg-indigo-500/20 text-indigo-300 font-extrabold px-2 py-0.5 rounded-md">IoT Online</span>
+                                <span class="text-[9px] bg-indigo-500/20 text-indigo-300 font-extrabold px-1.5 py-0.5 rounded-md">IoT Online</span>
                             </div>
 
                             <!-- Xəritə İnteraktiv Nöqtələri -->
-                            <div class="relative z-10 my-auto h-44 w-full">
-                                <div onclick="updateMapDetail('7 Nömrəli Məktəb', 'Normal (15 Unit)', '🟢')" class="map-pin absolute top-2 left-4 bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                            <div class="relative z-10 my-auto h-40 sm:h-44 w-full">
+                                <div onclick="updateMapDetail('7 Nömrəli Məktəb', 'Normal (15 Unit)', '🟢')" class="map-pin absolute top-2 left-2 sm:left-4 bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-[9px] sm:text-[10px] font-extrabold px-2 py-1 rounded-lg flex items-center gap-1">
                                     <span>🏫 7 № Məktəb</span>
                                 </div>
 
-                                <div onclick="updateMapDetail('Mərkəzi Kitabxana', 'Nəzarətdə (45 Unit)', '🟡')" class="map-pin absolute top-16 right-3 bg-amber-500/20 border border-amber-400 text-amber-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <div onclick="updateMapDetail('Mərkəzi Kitabxana', 'Nəzarətdə (45 Unit)', '🟡')" class="map-pin absolute top-14 right-2 sm:right-3 bg-amber-500/20 border border-amber-400 text-amber-300 text-[9px] sm:text-[10px] font-extrabold px-2 py-1 rounded-lg flex items-center gap-1">
                                     <span>📚 Mərkəzi Kitabxana</span>
                                 </div>
 
-                                <div onclick="updateMapDetail('23 Nömrəli Məktəb', 'Normal (12 Unit)', '🟢')" class="map-pin absolute bottom-14 left-8 bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <div onclick="updateMapDetail('23 Nömrəli Məktəb', 'Normal (12 Unit)', '🟢')" class="map-pin absolute bottom-12 left-4 sm:left-8 bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-[9px] sm:text-[10px] font-extrabold px-2 py-1 rounded-lg flex items-center gap-1">
                                     <span>🏫 23 № Məktəb</span>
                                 </div>
 
-                                <div onclick="updateMapDetail('BDU Oxu Zalı', 'Sakit (8 Unit)', '🟢')" class="map-pin absolute bottom-2 right-6 bg-indigo-500/20 border border-indigo-400 text-indigo-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <div onclick="updateMapDetail('BDU Oxu Zalı', 'Sakit (8 Unit)', '🟢')" class="map-pin absolute bottom-2 right-4 sm:right-6 bg-indigo-500/20 border border-indigo-400 text-indigo-300 text-[9px] sm:text-[10px] font-extrabold px-2 py-1 rounded-lg flex items-center gap-1">
                                     <span>📖 BDU Oxu Zalı</span>
                                 </div>
                             </div>
 
                             <!-- Seçilmiş Nöqtə Məlumatı -->
-                            <div id="mapDetailCard" class="relative z-10 bg-slate-800/90 backdrop-blur-md p-3 rounded-xl border border-slate-700">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span id="mapLocName" class="font-bold text-white">📍 7 Nömrəli Məktəb</span>
-                                    <span id="mapLocStatus" class="text-emerald-400 font-extrabold text-[10px]">🟢 Normal (15 Unit)</span>
+                            <div id="mapDetailCard" class="relative z-10 bg-slate-800/90 backdrop-blur-md p-2.5 sm:p-3 rounded-xl border border-slate-700">
+                                <div class="flex justify-between items-center text-[11px] sm:text-xs">
+                                    <span id="mapLocName" class="font-bold text-white truncate max-w-[150px] sm:max-w-none">📍 7 Nömrəli Məktəb</span>
+                                    <span id="mapLocStatus" class="text-emerald-400 font-extrabold text-[9px] sm:text-[10px] whitespace-nowrap">🟢 Normal (15 Unit)</span>
                                 </div>
                                 <p class="text-[9px] text-slate-400 mt-1">Nöqtələrə basaraq canlı obyekt statusunu dəyişin.</p>
                             </div>
                         </div>
 
-                        <p class="text-center text-[11px] text-slate-400 mt-3 font-semibold">ClaroSense Mobil İdarəetmə Paneli</p>
+                        <p class="text-center text-[10px] sm:text-[11px] text-slate-400 mt-2.5 sm:mt-3 font-semibold">ClaroSense Mobil İdarəetmə Paneli</p>
                     </div>
                 </div>
 
@@ -307,52 +320,52 @@
         </section>
 
         <!-- CANLİ SİMULYATOR VƏ MİKROFON İLƏ CANLI ANALİZ BÖLMƏSİ -->
-        <section id="simulyator" class="scroll-mt-28 bento-card p-8 md:p-12">
-            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <section id="simulyator" class="scroll-mt-24 md:scroll-mt-28 bento-card p-6 md:p-12">
+            <div class="text-center max-w-2xl mx-auto mb-8 md:mb-10 space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">İnteraktiv İdarəetmə</span>
-                <h2 class="text-3xl md:text-4xl font-black text-slate-900">ClaroSense Səs Təhlili Paneli</h2>
-                <p class="text-stone-600 text-sm">Mikrofon düyməsini sıxaraq canlı səsinizi analiz edin və ya slayderlə test edin.</p>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900">ClaroSense Səs Təhlili Paneli</h2>
+                <p class="text-stone-600 text-xs md:text-sm">Mikrofon düyməsini sıxaraq canlı səsinizi analiz edin və ya slayderlə test edin.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 items-center">
                 <!-- Sol: Səs Ölçü Şkalaları, Mikrofon və Slayder -->
-                <div class="space-y-6 bg-stone-50/80 p-6 md:p-8 rounded-3xl border border-stone-200/80">
-                    <div class="flex justify-between items-center">
-                        <h3 class="text-base font-bold text-slate-900">Canlı Səs Test Paneli</h3>
-                        <div class="flex items-center gap-2">
+                <div class="space-y-5 md:space-y-6 bg-stone-50/80 p-4 sm:p-6 md:p-8 rounded-2xl md:rounded-3xl border border-stone-200/80">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <h3 class="text-sm md:text-base font-bold text-slate-900">Canlı Səs Test Paneli</h3>
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                             <!-- Mikrofon ilə Canlı Analiz Düyməsi -->
-                            <button id="micBtn" onclick="toggleMic()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm active:scale-95">
+                            <button id="micBtn" onclick="toggleMic()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl text-[11px] md:text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm active:scale-95">
                                 <span id="micIcon">🎙️</span>
                                 <span id="micText">Mikrofonu Aktiv Et</span>
                             </button>
-                            <button onclick="triggerSOS('Silah Səsi')" class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase transition-all shadow-sm active:scale-95">
+                            <button onclick="triggerSOS('Silah Səsi')" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl text-[11px] md:text-xs font-bold uppercase transition-all shadow-sm active:scale-95">
                                 🚨 Silah Test
                             </button>
                         </div>
                     </div>
 
                     <!-- İki Dairəvi Şkala -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-white p-4 rounded-2xl border border-stone-200/60 flex flex-col items-center relative h-44 justify-center shadow-sm">
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-stone-200/60 flex flex-col items-center relative h-36 sm:h-44 justify-center shadow-sm">
                             <canvas id="unitGauge" class="absolute inset-0"></canvas>
-                            <div class="relative z-10 text-center pt-5">
-                                <span id="unitVal" class="text-4xl font-black text-slate-900">10</span>
-                                <span class="text-[10px] font-bold text-stone-400 block uppercase tracking-wider mt-1">Səs Vahidi (Unit)</span>
+                            <div class="relative z-10 text-center pt-3 sm:pt-5">
+                                <span id="unitVal" class="text-2xl sm:text-4xl font-black text-slate-900">10</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-stone-400 block uppercase tracking-wider mt-1">Səs Vahidi (Unit)</span>
                             </div>
                         </div>
 
-                        <div class="bg-white p-4 rounded-2xl border border-stone-200/60 flex flex-col items-center relative h-44 justify-center shadow-sm">
+                        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-stone-200/60 flex flex-col items-center relative h-36 sm:h-44 justify-center shadow-sm">
                             <canvas id="dbGauge" class="absolute inset-0"></canvas>
-                            <div class="relative z-10 text-center pt-5">
-                                <span id="dbVal" class="text-4xl font-black text-slate-900">39</span>
-                                <span class="text-[10px] font-bold text-stone-400 block uppercase tracking-wider mt-1">Təzyiq (dB)</span>
+                            <div class="relative z-10 text-center pt-3 sm:pt-5">
+                                <span id="dbVal" class="text-2xl sm:text-4xl font-black text-slate-900">39</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-stone-400 block uppercase tracking-wider mt-1">Təzyiq (dB)</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Control Slider -->
                     <div class="space-y-2 pt-1">
-                        <div class="flex justify-between text-[11px] font-bold text-stone-500 uppercase">
+                        <div class="flex justify-between text-[10px] md:text-[11px] font-bold text-stone-500 uppercase">
                             <span>0 Unit (Sakit)</span>
                             <span>100 Unit (Yüksək Küy)</span>
                         </div>
@@ -360,52 +373,52 @@
                     </div>
 
                     <!-- Status Indicator Box -->
-                    <div id="statusBox" class="p-4 rounded-2xl text-center bg-emerald-50 text-emerald-900 border border-emerald-200 transition-all">
-                        <h3 id="statusTitle" class="text-base font-black">🟢 Yaşıl Zona (Sakitlik)</h3>
-                        <p id="statusDesc" class="text-xs font-medium text-emerald-700 mt-0.5">"Hər şey əladır, belə davam edin."</p>
+                    <div id="statusBox" class="p-3.5 sm:p-4 rounded-2xl text-center bg-emerald-50 text-emerald-900 border border-emerald-200 transition-all">
+                        <h3 id="statusTitle" class="text-sm md:text-base font-black">🟢 Yaşıl Zona (Sakitlik)</h3>
+                        <p id="statusDesc" class="text-[11px] md:text-xs font-medium text-emerald-700 mt-0.5">"Hər şey əladır, belə davam edin."</p>
                     </div>
                 </div>
 
                 <!-- Sağ: Rejim İzahatları -->
-                <div class="space-y-4">
-                    <h3 class="text-2xl font-black text-slate-900">ClaroSense AI Prinsipi</h3>
+                <div class="space-y-3.5 md:space-y-4">
+                    <h3 class="text-xl md:text-2xl font-black text-slate-900">ClaroSense AI Prinsipi</h3>
 
-                    <div class="p-5 bg-white rounded-2xl border border-stone-200/60 shadow-sm space-y-1">
+                    <div class="p-4 md:p-5 bg-white rounded-2xl border border-stone-200/60 shadow-sm space-y-1">
                         <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                            <span class="font-bold text-slate-900 text-sm">Yaşıl Zona (0 - 20 Unit)</span>
+                            <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-emerald-500"></span>
+                            <span class="font-bold text-slate-900 text-xs md:text-sm">Yaşıl Zona (0 - 20 Unit)</span>
                         </div>
-                        <p class="text-xs text-stone-600 leading-relaxed pl-5">
+                        <p class="text-[11px] md:text-xs text-stone-600 leading-relaxed pl-4 md:pl-5">
                             Optimal dərs və dinləmə ortamı. Şagirdlərin diqqətini tam cəmləməsi üçün ideal akustik səviyyə.
                         </p>
                     </div>
 
-                    <div class="p-5 bg-white rounded-2xl border border-stone-200/60 shadow-sm space-y-1">
+                    <div class="p-4 md:p-5 bg-white rounded-2xl border border-stone-200/60 shadow-sm space-y-1">
                         <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                            <span class="font-bold text-slate-900 text-sm">Sarı Zona (20 - 60 Unit)</span>
+                            <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-amber-500"></span>
+                            <span class="font-bold text-slate-900 text-xs md:text-sm">Sarı Zona (20 - 60 Unit)</span>
                         </div>
-                        <p class="text-xs text-stone-600 leading-relaxed pl-5">
+                        <p class="text-[11px] md:text-xs text-stone-600 leading-relaxed pl-4 md:pl-5">
                             Xəbərdarlıq rejimi. Səs-küyün yüksəldiyini göstərir və şagirdləri özünüidarəyə çağırır.
                         </p>
                     </div>
 
-                    <div class="p-5 bg-white rounded-2xl border border-stone-200/60 shadow-sm space-y-1">
+                    <div class="p-4 md:p-5 bg-white rounded-2xl border border-stone-200/60 shadow-sm space-y-1">
                         <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                            <span class="font-bold text-slate-900 text-sm">Qırmızı Zona (60 - 70 Unit)</span>
+                            <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-rose-500"></span>
+                            <span class="font-bold text-slate-900 text-xs md:text-sm">Qırmızı Zona (60 - 70 Unit)</span>
                         </div>
-                        <p class="text-xs text-stone-600 leading-relaxed pl-5">
+                        <p class="text-[11px] md:text-xs text-stone-600 leading-relaxed pl-4 md:pl-5">
                             Kritik küy həddi. İşıqfor qırmızıya keçir və sakitliyin dərhal bərpa edilməsini tələb edir.
                         </p>
                     </div>
 
-                    <div class="p-5 bg-rose-50/60 rounded-2xl border border-rose-200/70 shadow-sm space-y-1">
+                    <div class="p-4 md:p-5 bg-rose-50/60 rounded-2xl border border-rose-200/70 shadow-sm space-y-1">
                         <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-rose-600 animate-ping"></span>
-                            <span class="font-bold text-rose-900 text-sm">🚨 70+ Səs Həddi Aşıldı (Xəbərdarlıq)</span>
+                            <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-rose-600 animate-ping"></span>
+                            <span class="font-bold text-rose-900 text-xs md:text-sm">🚨 70+ Səs Həddi Aşıldı (Xəbərdarlıq)</span>
                         </div>
-                        <p class="text-xs text-rose-800 leading-relaxed pl-5">
+                        <p class="text-[11px] md:text-xs text-rose-800 leading-relaxed pl-4 md:pl-5">
                             Səs limitini aşdıqda sistem avtomatik xəbərdarlıq siqnalı (bip-bip) verir və sinif rəhbərinə SMS bildirişi yollayır.
                         </p>
                     </div>
@@ -414,187 +427,187 @@
         </section>
 
         <!-- HƏFTƏLİK STATİSTİKA VƏ ANALİZ SİMULYATORU -->
-        <section id="statistika" class="scroll-mt-28 bento-card p-8 md:p-12">
-            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <section id="statistika" class="scroll-mt-24 md:scroll-mt-28 bento-card p-6 md:p-12">
+            <div class="text-center max-w-2xl mx-auto mb-8 md:mb-10 space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">Analitik Hesabat</span>
-                <h2 class="text-3xl md:text-4xl font-black text-slate-900">Həftəlik Analiz Simulyatoru</h2>
-                <p class="text-stone-600 text-sm">Həftənin gününü seçib səs dəyərini tənzimləməklə hesabatı canlı müşahidə edin.</p>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900">Həftəlik Analiz Simulyatoru</h2>
+                <p class="text-stone-600 text-xs md:text-sm">Həftənin gününü seçib səs dəyərini tənzimləməklə hesabatı canlı müşahidə edin.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
                 <!-- Qrafik Paneli -->
-                <div class="lg:col-span-2 bg-stone-50/80 p-6 md:p-8 rounded-3xl border border-stone-200/80 space-y-6">
-                    <div class="flex flex-wrap gap-2 justify-center">
-                        <button onclick="selectDay(0)" id="btn0" class="day-btn active px-4 py-2 rounded-full border border-stone-200 font-bold text-xs uppercase bg-white">Bazar ertəsi</button>
-                        <button onclick="selectDay(1)" id="btn1" class="day-btn px-4 py-2 rounded-full border border-stone-200 font-bold text-xs uppercase bg-white">Çərşənbə axşamı</button>
-                        <button onclick="selectDay(2)" id="btn2" class="day-btn px-4 py-2 rounded-full border border-stone-200 font-bold text-xs uppercase bg-white">Çərşənbə</button>
-                        <button onclick="selectDay(3)" id="btn3" class="day-btn px-4 py-2 rounded-full border border-stone-200 font-bold text-xs uppercase bg-white">Cümə axşamı</button>
-                        <button onclick="selectDay(4)" id="btn4" class="day-btn px-4 py-2 rounded-full border border-stone-200 font-bold text-xs uppercase bg-white">Cümə</button>
+                <div class="lg:col-span-2 bg-stone-50/80 p-4 sm:p-6 md:p-8 rounded-2xl md:rounded-3xl border border-stone-200/80 space-y-5 md:space-y-6">
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
+                        <button onclick="selectDay(0)" id="btn0" class="day-btn active px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-stone-200 font-bold text-[10px] sm:text-xs uppercase bg-white">B.Ertəsi</button>
+                        <button onclick="selectDay(1)" id="btn1" class="day-btn px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-stone-200 font-bold text-[10px] sm:text-xs uppercase bg-white">Ç.Axşamı</button>
+                        <button onclick="selectDay(2)" id="btn2" class="day-btn px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-stone-200 font-bold text-[10px] sm:text-xs uppercase bg-white">Çərşənbə</button>
+                        <button onclick="selectDay(3)" id="btn3" class="day-btn px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-stone-200 font-bold text-[10px] sm:text-xs uppercase bg-white">C.Axşamı</button>
+                        <button onclick="selectDay(4)" id="btn4" class="day-btn px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-stone-200 font-bold text-[10px] sm:text-xs uppercase bg-white">Cümə</button>
                     </div>
 
-                    <div class="flex justify-between items-center px-2">
-                        <span id="selectedDayLabel" class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Bazar ertəsi - Səs Trendi</span>
-                        <span id="trendLabel" class="text-xs font-bold text-indigo-600">Hazırkı: 15 Unit</span>
+                    <div class="flex justify-between items-center px-1 text-xs">
+                        <span id="selectedDayLabel" class="font-extrabold text-slate-800 uppercase tracking-wider text-[11px] sm:text-xs">Bazar ertəsi - Səs Trendi</span>
+                        <span id="trendLabel" class="font-bold text-indigo-600 text-[11px] sm:text-xs">Hazırkı: 15 Unit</span>
                     </div>
 
-                    <div style="height: 220px; width: 100%;">
+                    <div style="height: 200px;" class="sm:h-[220px] w-full">
                         <canvas id="weeklyStatsChart"></canvas>
                     </div>
 
-                    <div class="space-y-2 pt-2">
-                        <label class="block text-[11px] font-bold text-stone-500 uppercase">Seçilən Gün Üçün Səs Vahidini Dəyişin:</label>
+                    <div class="space-y-2 pt-1">
+                        <label class="block text-[10px] sm:text-[11px] font-bold text-stone-500 uppercase">Seçilən Gün Üçün Səs Vahidini Dəyişin:</label>
                         <input type="range" id="weeklySlider" min="0" max="100" value="15" class="w-full h-2 bg-stone-200 rounded-full appearance-none cursor-pointer accent-indigo-600">
                     </div>
                 </div>
 
                 <!-- Günlük Hesabat Qutuları -->
-                <div class="space-y-3" id="weeklyReportContainer">
-                    <div id="dayBox0" class="bg-white p-4 rounded-2xl border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
-                        <p class="text-[10px] font-black text-emerald-600 mb-1 uppercase">Bazar ertəsi</p>
-                        <p id="txt0" class="text-slate-800 font-bold text-sm">8B sinfinin səs səviyyəsi: 15 unit.</p>
+                <div class="space-y-2.5 sm:space-y-3" id="weeklyReportContainer">
+                    <div id="dayBox0" class="bg-white p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
+                        <p class="text-[9px] sm:text-[10px] font-black text-emerald-600 mb-0.5 uppercase">Bazar ertəsi</p>
+                        <p id="txt0" class="text-slate-800 font-bold text-xs sm:text-sm">8B sinfinin səs səviyyəsi: 15 unit.</p>
                     </div>
-                    <div id="dayBox1" class="bg-white p-4 rounded-2xl border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
-                        <p class="text-[10px] font-black text-emerald-600 mb-1 uppercase">Çərşənbə axşamı</p>
-                        <p id="txt1" class="text-slate-800 font-bold text-sm">8B sinfinin səs səviyyəsi: 12 unit.</p>
+                    <div id="dayBox1" class="bg-white p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
+                        <p class="text-[9px] sm:text-[10px] font-black text-emerald-600 mb-0.5 uppercase">Çərşənbə axşamı</p>
+                        <p id="txt1" class="text-slate-800 font-bold text-xs sm:text-sm">8B sinfinin səs səviyyəsi: 12 unit.</p>
                     </div>
-                    <div id="dayBox2" class="bg-white p-4 rounded-2xl border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
-                        <p class="text-[10px] font-black text-emerald-600 mb-1 uppercase">Çərşənbə</p>
-                        <p id="txt2" class="text-slate-800 font-bold text-sm">8B sinfinin səs səviyyəsi: 18 unit.</p>
+                    <div id="dayBox2" class="bg-white p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
+                        <p class="text-[9px] sm:text-[10px] font-black text-emerald-600 mb-0.5 uppercase">Çərşənbə</p>
+                        <p id="txt2" class="text-slate-800 font-bold text-xs sm:text-sm">8B sinfinin səs səviyyəsi: 18 unit.</p>
                     </div>
-                    <div id="dayBox3" class="bg-white p-4 rounded-2xl border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
-                        <p class="text-[10px] font-black text-emerald-600 mb-1 uppercase">Cümə axşamı</p>
-                        <p id="txt3" class="text-slate-800 font-bold text-sm">8B sinfinin səs səviyyəsi: 15 unit.</p>
+                    <div id="dayBox3" class="bg-white p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
+                        <p class="text-[9px] sm:text-[10px] font-black text-emerald-600 mb-0.5 uppercase">Cümə axşamı</p>
+                        <p id="txt3" class="text-slate-800 font-bold text-xs sm:text-sm">8B sinfinin səs səviyyəsi: 15 unit.</p>
                     </div>
-                    <div id="dayBox4" class="bg-white p-4 rounded-2xl border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
-                        <p class="text-[10px] font-black text-emerald-600 mb-1 uppercase">Cümə</p>
-                        <p id="txt4" class="text-slate-800 font-bold text-sm">8B sinfinin səs səviyyəsi: 11 unit.</p>
+                    <div id="dayBox4" class="bg-white p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all">
+                        <p class="text-[9px] sm:text-[10px] font-black text-emerald-600 mb-0.5 uppercase">Cümə</p>
+                        <p id="txt4" class="text-slate-800 font-bold text-xs sm:text-sm">8B sinfinin səs səviyyəsi: 11 unit.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- STEAM VƏ YOL XƏRİTƏSİ -->
-        <section id="steam" class="scroll-mt-28 space-y-8">
+        <section id="steam" class="scroll-mt-24 md:scroll-mt-28 space-y-6 md:space-y-8">
             <div class="text-center max-w-2xl mx-auto space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">Texniki Arxitektura</span>
-                <h2 class="text-3xl md:text-5xl font-black text-slate-900">STEAM & İnkişaf Yol Xəritəsi</h2>
+                <h2 class="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900">STEAM & İnkişaf Yol Xəritəsi</h2>
             </div>
 
             <!-- STEAM Modulları -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bento-card p-6 border-t-4 border-indigo-500">
-                    <span class="text-3xl block mb-2">🧪</span>
-                    <h4 class="font-bold text-slate-900 text-base mb-1">Science (Elm)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                <div class="bento-card p-5 sm:p-6 border-t-4 border-indigo-500">
+                    <span class="text-2xl sm:text-3xl block mb-2">🧪</span>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Science (Elm)</h4>
                     <p class="text-xs text-stone-500 leading-relaxed">Akustik səs dalğalarının və fiziki dB təzyiqinin təhlili.</p>
                 </div>
 
-                <div class="bento-card p-6 border-t-4 border-sky-500">
-                    <span class="text-3xl block mb-2">💻</span>
-                    <h4 class="font-bold text-slate-900 text-lg mb-1">Technology</h4>
+                <div class="bento-card p-5 sm:p-6 border-t-4 border-sky-500">
+                    <span class="text-2xl sm:text-3xl block mb-2">💻</span>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Technology</h4>
                     <p class="text-xs text-stone-500 leading-relaxed">ESP32 mikrokontrolleri, TensorFlow Lite və IoT şəbəkəsi.</p>
                 </div>
 
-                <div class="bento-card p-6 border-t-4 border-amber-500">
-                    <span class="text-3xl block mb-2">⚙️</span>
-                    <h4 class="font-bold text-slate-900 text-lg mb-1">Engineering</h4>
+                <div class="bento-card p-5 sm:p-6 border-t-4 border-amber-500">
+                    <span class="text-2xl sm:text-3xl block mb-2">⚙️</span>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Engineering</h4>
                     <p class="text-xs text-stone-500 leading-relaxed">Arduino Uno platası, PCB lövhə yığılmaları və korpus.</p>
                 </div>
 
                 <div class="bento-card p-6 border-t-4 border-emerald-500">
-                    <span class="text-3xl block mb-2">📜</span>
-                    <h4 class="font-bold text-slate-900 text-lg mb-1">Patent & Hüquq</h4>
+                    <span class="text-2xl sm:text-3xl block mb-2">📜</span>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Patent & Hüquq</h4>
                     <p class="text-xs text-stone-500 leading-relaxed">Əqli Mülkiyyət Agentliyinə rəsmi faydalı model müraciəti.</p>
                 </div>
             </div>
 
             <!-- İnkişaf Mərhələləri -->
-            <div class="bento-card p-8 md:p-10 space-y-6">
-                <h3 class="text-xl font-black text-slate-900">Strateji Yol Xəritəsi (Roadmap)</h3>
+            <div class="bento-card p-6 md:p-10 space-y-5 md:space-y-6">
+                <h3 class="text-lg md:text-xl font-black text-slate-900">Strateji Yol Xəritəsi (Roadmap)</h3>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="p-5 bg-stone-50 rounded-2xl border border-stone-200/60 space-y-2">
-                        <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-100/70 px-2.5 py-1 rounded-full uppercase">Mərhələ 1</span>
-                        <h5 class="font-bold text-slate-900 text-sm">MVP & Daxili Ar-Ge</h5>
-                        <p class="text-xs text-stone-500">Arduino Uno və analoq səs sensorunun kalibrasiyası, daxili laboratoriya sınağı.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="p-4 sm:p-5 bg-stone-50 rounded-2xl border border-stone-200/60 space-y-1.5 sm:space-y-2">
+                        <span class="text-[9px] sm:text-[10px] font-extrabold text-indigo-600 bg-indigo-100/70 px-2.5 py-1 rounded-full uppercase">Mərhələ 1</span>
+                        <h5 class="font-bold text-slate-900 text-xs sm:text-sm">MVP & Daxili Ar-Ge</h5>
+                        <p class="text-[11px] sm:text-xs text-stone-500">Arduino Uno və analoq səs sensorunun kalibrasiyası, daxili laboratoriya sınağı.</p>
                     </div>
 
-                    <div class="p-5 bg-stone-50 rounded-2xl border border-stone-200/60 space-y-2">
-                        <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-100/70 px-2.5 py-1 rounded-full uppercase">Mərhələ 2</span>
-                        <h5 class="font-bold text-slate-900 text-sm">Patent & Pilot Sinif</h5>
-                        <p class="text-xs text-stone-500">Rəsmi prioritet hüququnun alınması və pilot məktəbdə canlı sınaqlar.</p>
+                    <div class="p-4 sm:p-5 bg-stone-50 rounded-2xl border border-stone-200/60 space-y-1.5 sm:space-y-2">
+                        <span class="text-[9px] sm:text-[10px] font-extrabold text-indigo-600 bg-indigo-100/70 px-2.5 py-1 rounded-full uppercase">Mərhələ 2</span>
+                        <h5 class="font-bold text-slate-900 text-xs sm:text-sm">Patent & Pilot Sinif</h5>
+                        <p class="text-[11px] sm:text-xs text-stone-500">Rəsmi prioritet hüququnun alınması və pilot məktəbdə canlı sınaqlar.</p>
                     </div>
 
-                    <div class="p-5 bg-stone-50 rounded-2xl border border-stone-200/60 space-y-2">
-                        <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-100/70 px-2.5 py-1 rounded-full uppercase">Mərhələ 3</span>
-                        <h5 class="font-bold text-slate-900 text-sm">Kütləvi İstehsal & AI</h5>
-                        <p class="text-xs text-stone-500">PCB lövhə istehsalı, ABS plastik korpus və Edge AI səs tanıma yenilənməsi.</p>
+                    <div class="p-4 sm:p-5 bg-stone-50 rounded-2xl border border-stone-200/60 space-y-1.5 sm:space-y-2">
+                        <span class="text-[9px] sm:text-[10px] font-extrabold text-indigo-600 bg-indigo-100/70 px-2.5 py-1 rounded-full uppercase">Mərhələ 3</span>
+                        <h5 class="font-bold text-slate-900 text-xs sm:text-sm">Kütləvi İstehsal & AI</h5>
+                        <p class="text-[11px] sm:text-xs text-stone-500">PCB lövhə istehsalı, ABS plastik korpus və Edge AI səs tanıma yenilənməsi.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- TEZ-TEZ VERİLƏN SUALLAR (FAQ) -->
-        <section class="bento-card p-8 md:p-12 space-y-6">
+        <section class="bento-card p-6 md:p-12 space-y-5 md:space-y-6">
             <div class="text-center max-w-xl mx-auto space-y-1">
                 <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-100">Suallarınız Var?</span>
-                <h2 class="text-3xl font-black text-slate-900">Tez-tez Verilən Suallar (FAQ)</h2>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Tez-tez Verilən Suallar (FAQ)</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
-                    <h4 class="font-bold text-slate-900 text-sm">🔒 Şəxsi məlumatlar və danışıqlar qeydə alınır?</h4>
-                    <p class="text-xs text-stone-600 leading-relaxed">Xeyr. Cihaz heç bir səsi yadda saxlamır və ya yazmır. Yalnız səs dalğalarının intensivliyini (Unit/dB) və təhlükə tezliyini real vaxtda analiz edir.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                <div class="p-4 sm:p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">🔒 Şəxsi məlumatlar və danışıqlar qeydə alınır?</h4>
+                    <p class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">Xeyr. Cihaz heç bir səsi yadda saxlamır və ya yazmır. Yalnız səs dalğalarının intensivliyini (Unit/dB) və təhlükə tezliyini real vaxtda analiz edir.</p>
                 </div>
 
-                <div class="p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
-                    <h4 class="font-bold text-slate-900 text-sm">🌐 İnternet kəsilərsə sistem necə işləyir?</h4>
-                    <p class="text-xs text-stone-600 leading-relaxed">ClaroSense cihazının lokal işıqfor göstəriciləri (Yaşıl, Sarı, Qırmızı) və Buzzer səs siqnalı oflayn rejimdə tam işlək qalır.</p>
+                <div class="p-4 sm:p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">🌐 İnternet kəsilərsə sistem necə işləyir?</h4>
+                    <p class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">ClaroSense cihazının lokal işıqfor göstəriciləri (Yaşıl, Sarı, Qırmızı) və Buzzer səs siqnalı oflayn rejimdə tam işlək qalır.</p>
                 </div>
 
-                <div class="p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
-                    <h4 class="font-bold text-slate-900 text-sm">🎯 Yanlış SOS həyəcanı ehtimalı nə qədərdir?</h4>
-                    <p class="text-xs text-stone-600 leading-relaxed">Sistemdə gecikmə (delay) filtri və AI neyron modeli mövcuddur. Anlıq qələm düşməsi və ya təsadüfi qısa səslərdə xəbərdarlıq verilmir.</p>
+                <div class="p-4 sm:p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">🎯 Yanlış SOS həyəcanı ehtimalı nə qədərdir?</h4>
+                    <p class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">Sistemdə gecikmə (delay) filtri və AI neyron modeli mövcuddur. Anlıq qələm düşməsi və ya təsadüfi qısa səslərdə xəbərdarlıq verilmir.</p>
                 </div>
 
-                <div class="p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
-                    <h4 class="font-bold text-slate-900 text-sm">📲 Müəllim və rəhbərlik bildirişləri necə alır?</h4>
-                    <p class="text-xs text-stone-600 leading-relaxed">Məktəbin lokal Wi-Fi şəbəkəsi vasitəsilə növbətçi müəllim və zavucların mobil tətbiqinə və ya SMS şəbəkəsinə dərhal xəbərdarlıq gedir.</p>
+                <div class="p-4 sm:p-5 bg-stone-50/80 rounded-2xl border border-stone-200/60 space-y-1.5">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">📲 Müəllim və rəhbərlik bildirişləri necə alır?</h4>
+                    <p class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">Məktəbin lokal Wi-Fi şəbəkəsi vasitəsilə növbətçi müəllim və zavucların mobil tətbiqinə və ya SMS şəbəkəsinə dərhal xəbərdarlıq gedir.</p>
                 </div>
             </div>
         </section>
 
         <!-- KOMANDA BÖLMƏSİ -->
-        <section id="komanda" class="scroll-mt-28 bento-card p-8 md:p-12">
-            <h2 class="text-3xl font-black text-slate-900 mb-8 text-center">Komanda</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <section id="komanda" class="scroll-mt-24 md:scroll-mt-28 bento-card p-6 md:p-12">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-6 md:mb-8 text-center">Komanda</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-3xl mx-auto">
                 <!-- Bayramov Ömər -->
-                <div class="bg-stone-50 p-8 rounded-3xl border border-stone-200/70 flex flex-col items-center text-center justify-between">
-                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm border border-stone-200">
-                        <svg class="w-10 h-10 text-stone-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <div class="bg-stone-50 p-6 md:p-8 rounded-2xl md:rounded-3xl border border-stone-200/70 flex flex-col items-center text-center justify-between">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full flex items-center justify-center mb-3 sm:mb-4 shadow-sm border border-stone-200">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 text-stone-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                     </div>
-                    <h4 class="text-xl font-extrabold text-slate-900 mb-4">Bayramov Ömər</h4>
-                    <div class="flex flex-col gap-2.5 w-full items-center text-xs font-bold">
-                        <a href="https://linktr.ee/byramofh" target="_blank" class="w-full bg-white py-2.5 px-4 rounded-xl border border-stone-200 text-indigo-600 hover:border-indigo-300 transition-all shadow-sm">
+                    <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-3 sm:mb-4">Bayramov Ömər</h4>
+                    <div class="flex flex-col gap-2 sm:gap-2.5 w-full items-center text-xs font-bold">
+                        <a href="https://linktr.ee/byramofh" target="_blank" class="w-full bg-white py-2 sm:py-2.5 px-4 rounded-xl border border-stone-200 text-indigo-600 hover:border-indigo-300 transition-all shadow-sm">
                             🔗 Linktree
                         </a>
-                        <a href="https://www.linkedin.com/in/omar-bayramov-8522a2284/" target="_blank" class="w-full bg-white py-2.5 px-4 rounded-xl border border-stone-200 text-sky-700 hover:border-sky-300 transition-all shadow-sm">
+                        <a href="https://www.linkedin.com/in/omar-bayramov-8522a2284/" target="_blank" class="w-full bg-white py-2 sm:py-2.5 px-4 rounded-xl border border-stone-200 text-sky-700 hover:border-sky-300 transition-all shadow-sm">
                             💼 LinkedIn
                         </a>
-                        <a href="https://www.instagram.com/omarrbayram/" target="_blank" class="w-full bg-white py-2.5 px-4 rounded-xl border border-stone-200 text-pink-600 hover:border-pink-300 transition-all shadow-sm">
+                        <a href="https://www.instagram.com/omarrbayram/" target="_blank" class="w-full bg-white py-2 sm:py-2.5 px-4 rounded-xl border border-stone-200 text-pink-600 hover:border-pink-300 transition-all shadow-sm">
                             📸 Instagram
                         </a>
                     </div>
                 </div>
 
                 <!-- Bizə Qoşul / Müraciət Et Kartı -->
-                <div class="bg-slate-900 p-8 rounded-3xl shadow-xl text-white flex flex-col justify-between relative overflow-hidden">
+                <div class="bg-slate-900 p-6 md:p-8 rounded-2xl md:rounded-3xl shadow-xl text-white flex flex-col justify-between relative overflow-hidden">
                     <div class="absolute -right-10 -top-10 w-32 h-36 bg-indigo-500/10 rounded-full blur-2xl"></div>
                     <div>
                         <span class="text-indigo-400 text-[10px] font-bold uppercase tracking-widest bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">Bizə Qoşul</span>
-                        <h3 class="text-2xl font-black mt-4 mb-2">Komandaya Qoşulun</h3>
+                        <h3 class="text-xl sm:text-2xl font-black mt-3 sm:mt-4 mb-2">Komandaya Qoşulun</h3>
                         <p class="text-slate-300 text-xs leading-relaxed font-medium">ClaroSense innovasiya komandasına müraciət etmək və gələcək layihələrimizdə birgə çalışmaq üçün formunu doldurun!</p>
                     </div>
-                    <button onclick="openApplyModal()" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-indigo-500/20 active:scale-98">
+                    <button onclick="openApplyModal()" class="mt-5 sm:mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase py-3 sm:py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-indigo-500/20 active:scale-98">
                         📝 Müraciət Et
                     </button>
                 </div>
@@ -602,12 +615,12 @@
         </section>
 
         <!-- ƏLAQƏ BÖLMƏSİ -->
-        <section id="elaqe" class="scroll-mt-28 bento-card p-10 md:p-14 text-center bg-slate-900 text-white relative overflow-hidden">
+        <section id="elaqe" class="scroll-mt-24 md:scroll-mt-28 bento-card p-8 sm:p-10 md:p-14 text-center bg-slate-900 text-white relative overflow-hidden">
             <div class="relative z-10 max-w-xl mx-auto space-y-3">
-                <span class="text-indigo-400 text-xs font-bold uppercase tracking-widest bg-indigo-500/10 px-3.5 py-1.5 rounded-full border border-indigo-500/20">Əməkdaşlıq</span>
-                <h2 class="text-3xl md:text-4xl font-black">Bizimlə Əlaqə</h2>
-                <p class="text-slate-400 text-sm">Təklifləriniz, suallarınız və ya ClaroSense inteqrasiyaları üçün doğrudan yazın:</p>
-                <a href="mailto:bayramovomar81@gmail.com" class="inline-block text-xl md:text-3xl font-black text-indigo-400 hover:text-indigo-300 transition-colors underline underline-offset-8 break-all pt-2">
+                <span class="text-indigo-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-indigo-500/10 px-3.5 py-1.5 rounded-full border border-indigo-500/20">Əməkdaşlıq</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black">Bizimlə Əlaqə</h2>
+                <p class="text-slate-400 text-xs sm:text-sm">Təklifləriniz, suallarınız və ya ClaroSense inteqrasiyaları üçün doğrudan yazın:</p>
+                <a href="mailto:bayramovomar81@gmail.com" class="inline-block text-base sm:text-xl md:text-3xl font-black text-indigo-400 hover:text-indigo-300 transition-colors underline underline-offset-8 break-all pt-2">
                     bayramovomar81@gmail.com
                 </a>
             </div>
@@ -616,33 +629,33 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t border-stone-200/80 py-8 text-center text-xs text-stone-500 font-medium">
+    <footer class="border-t border-stone-200/80 py-6 md:py-8 text-center text-[11px] sm:text-xs text-stone-500 font-medium px-4">
         <p>© 2026 ClaroSense 1.0 - Ağıllı Məktəb Təhlükəsizliyi Ekosistemi. Bütün hüquqlar qorunur.</p>
     </footer>
 
     <!-- MÜRACİƏT MODALI (POPUP FORMA) -->
     <div id="applyModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[2000] hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-stone-100 relative animate__animated animate__zoomIn">
-            <button onclick="closeApplyModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600 text-xl font-bold p-1">✕</button>
-            <h3 class="text-2xl font-black text-slate-900 mb-6 text-center">ClaroSense Müraciət Formu</h3>
-            <form id="applyForm" onsubmit="handleApplySubmit(event)" class="space-y-4">
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8 max-w-md w-full shadow-2xl border border-stone-100 relative animate__animated animate__zoomIn">
+            <button onclick="closeApplyModal()" class="absolute top-3 sm:top-4 right-3 sm:right-4 text-stone-400 hover:text-stone-600 text-xl font-bold p-1">✕</button>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-4 sm:mb-6 text-center">ClaroSense Müraciət Formu</h3>
+            <form id="applyForm" onsubmit="handleApplySubmit(event)" class="space-y-3.5 sm:space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-stone-500 uppercase mb-1">Ad Soyad</label>
-                    <input type="text" required id="applyName" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ömər Bayramov">
+                    <label class="block text-[11px] sm:text-xs font-bold text-stone-500 uppercase mb-1">Ad Soyad</label>
+                    <input type="text" required id="applyName" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ömər Bayramov">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-stone-500 uppercase mb-1">Gmail</label>
-                    <input type="email" required id="applyEmail" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="numune@gmail.com">
+                    <label class="block text-[11px] sm:text-xs font-bold text-stone-500 uppercase mb-1">Gmail</label>
+                    <input type="email" required id="applyEmail" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="numune@gmail.com">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-stone-500 uppercase mb-1">Telefon Nömrəsi</label>
-                    <input type="tel" required id="applyPhone" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="+994 (50) 000-00-00">
+                    <label class="block text-[11px] sm:text-xs font-bold text-stone-500 uppercase mb-1">Telefon Nömrəsi</label>
+                    <input type="tel" required id="applyPhone" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="+994 (50) 000-00-00">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-stone-500 uppercase mb-1">Doğum Tarixi</label>
-                    <input type="date" required id="applyDob" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label class="block text-[11px] sm:text-xs font-bold text-stone-500 uppercase mb-1">Doğum Tarixi</label>
+                    <input type="date" required id="applyDob" class="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
-                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-3.5 rounded-xl transition-all shadow-md mt-2">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-3 sm:p-3.5 rounded-xl transition-all shadow-md mt-2 text-xs sm:text-sm">
                     Göndər
                 </button>
             </form>
@@ -651,11 +664,11 @@
 
     <!-- SOS / XƏBƏRDARLIQ MODALI (YALNIZ SİLAH SƏSİ TƏYİN EDİLDİKDƏ AÇILIR) -->
     <div id="notifOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-md z-[2000] hidden items-center justify-center p-4">
-        <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-2xl border-4 border-rose-600 text-center max-w-sm relative animate__animated animate__headShake">
+        <div class="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-rose-600 text-center max-w-sm relative animate__animated animate__headShake">
             <button onclick="closeNotif()" class="absolute top-3 right-4 text-xl font-bold text-slate-400 hover:text-white">✕</button>
-            <div class="text-6xl mb-3">🚨</div>
-            <h3 class="text-2xl font-black mb-2 uppercase italic text-rose-500">SOS: SİLAH SƏSİ AŞKAR EDİLDİ!</h3>
-            <p class="text-slate-300 text-sm mb-4">ClaroSense AI tərəfindən məktəb rəhbərliyinə, zavuçlara və təhlükəsizlik xidmətinə dərhal SOS bildirişi və SMS göndərildi.</p>
+            <div class="text-5xl sm:text-6xl mb-3">🚨</div>
+            <h3 class="text-xl sm:text-2xl font-black mb-2 uppercase italic text-rose-500">SOS: SİLAH SƏSİ AŞKAR EDİLDİ!</h3>
+            <p class="text-slate-300 text-xs sm:text-sm mb-4">ClaroSense AI tərəfindən məktəb rəhbərliyinə, zavuçlara və təhlükəsizlik xidmətinə dərhal SOS bildirişi və SMS göndərildi.</p>
             <button onclick="closeNotif()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-6 py-2 rounded-xl text-xs uppercase">Anladım</button>
         </div>
     </div>
@@ -836,25 +849,25 @@
             
             // 0-20 Yasil, 20-60 Sari, 60-70 Qirmizi, 70+ Səs Həddi Aşıldı Xəbərdarlığı
             if (val < 20) {
-                if (statusBox) statusBox.className = "p-4 rounded-2xl text-center bg-emerald-50 text-emerald-900 border border-emerald-200 transition-all";
+                if (statusBox) statusBox.className = "p-3.5 sm:p-4 rounded-2xl text-center bg-emerald-50 text-emerald-900 border border-emerald-200 transition-all";
                 if (statusTitle) statusTitle.innerText = "🟢 Yaşıl Zona (Sakitlik)";
                 if (statusDesc) statusDesc.innerText = '"Hər şey əladır, belə davam edin."';
                 color = '#10b981';
                 stopBeepSound(); // Səs vahidi aşağı düşdükdə siqnal dayanır
             } else if (val <= 60) {
-                if (statusBox) statusBox.className = "p-4 rounded-2xl text-center bg-amber-50 text-amber-900 border border-amber-200 transition-all";
+                if (statusBox) statusBox.className = "p-3.5 sm:p-4 rounded-2xl text-center bg-amber-50 text-amber-900 border border-amber-200 transition-all";
                 if (statusTitle) statusTitle.innerText = "🟡 Sarı Zona (Xəbərdarlıq)";
                 if (statusDesc) statusDesc.innerText = '"Diqqət! Səs-küy artır, sakitliyə riayət edin."';
                 color = '#f59e0b';
                 stopBeepSound(); // Səs vahidi aşağı düşdükdə siqnal dayanır
             } else if (val <= 70) {
-                if (statusBox) statusBox.className = "p-4 rounded-2xl text-center bg-rose-50 text-rose-900 border border-rose-200 transition-all";
+                if (statusBox) statusBox.className = "p-3.5 sm:p-4 rounded-2xl text-center bg-rose-50 text-rose-900 border border-rose-200 transition-all";
                 if (statusTitle) statusTitle.innerText = "🔴 Qırmızı Zona (Həyəcan)";
                 if (statusDesc) statusDesc.innerText = '"YÜKSƏK SƏS HƏDDİ! Dərhal sakitliyi bərpa edin."';
                 color = '#f43f5e';
                 stopBeepSound(); // Səs vahidi aşağı düşdükdə siqnal dayanır
             } else {
-                if (statusBox) statusBox.className = "p-4 rounded-2xl text-center bg-rose-100 text-rose-950 border border-rose-300 blinking-bg transition-all";
+                if (statusBox) statusBox.className = "p-3.5 sm:p-4 rounded-2xl text-center bg-rose-100 text-rose-950 border border-rose-300 blinking-bg transition-all";
                 if (statusTitle) statusTitle.innerText = "⚠️ 70+ SƏS HƏDDİ AŞILDI (XƏBƏRDARLIQ)";
                 if (statusDesc) statusDesc.innerText = '"XƏBƏRDARLIQ: Səs həddi aşıldı! Sinif rəhbərinə SMS göndərildi."';
                 color = '#e11d48';
@@ -901,9 +914,9 @@
             if (statusEl) {
                 statusEl.innerText = `${icon} ${status}`;
                 if (status.includes('Normal') || status.includes('Sakit')) {
-                    statusEl.className = "text-emerald-400 font-extrabold text-[10px]";
+                    statusEl.className = "text-emerald-400 font-extrabold text-[9px] sm:text-[10px]";
                 } else {
-                    statusEl.className = "text-amber-400 font-extrabold text-[10px]";
+                    statusEl.className = "text-amber-400 font-extrabold text-[9px] sm:text-[10px]";
                 }
             }
         };
@@ -971,13 +984,13 @@
             if (!box || !txt) return;
             
             if (val > 60) {
-                box.className = "bg-rose-50 p-4 rounded-2xl border-l-8 border-rose-500 shadow-sm border border-stone-100 transition-all";
+                box.className = "bg-rose-50 p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-rose-500 shadow-sm border border-stone-100 transition-all";
                 txt.innerText = `8B sinfi küy limiti aşıldı: ${val} unit! (Sinif rəhbərinə SMS göndərildi)`;
             } else if (val > 25) {
-                box.className = "bg-amber-50 p-4 rounded-2xl border-l-8 border-amber-500 shadow-sm border border-stone-100 transition-all";
+                box.className = "bg-amber-50 p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-amber-500 shadow-sm border border-stone-100 transition-all";
                 txt.innerText = `8B sinfi səs artımı var: ${val} unit.`;
             } else {
-                box.className = "bg-emerald-50 p-4 rounded-2xl border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all";
+                box.className = "bg-emerald-50 p-3.5 sm:p-4 rounded-2xl border-l-6 sm:border-l-8 border-emerald-500 shadow-sm border border-stone-100 transition-all";
                 txt.innerText = `8B sinfi səs səviyyəsi: ${val} unit.`;
             }
         }
